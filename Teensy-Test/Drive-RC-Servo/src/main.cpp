@@ -15,12 +15,19 @@ void setup() {
 }
 
 void loop() {
-  drive_servo.write(base_angle-max_steering_difference);
-  delay(1000);
-  drive_servo.write(base_angle);
-  delay(1000);
-  drive_servo.write(base_angle+max_steering_difference);
-  delay(1000);
-  drive_servo.write(base_angle);
-  delay(1000);
+  // center -> right
+  for (int i = 0; i <= max_steering_difference; i++) {
+    drive_servo.write(base_angle + i);
+    delay(20);
+  }
+  // right -> left
+  for (int i = max_steering_difference; i >= -max_steering_difference; i--) {
+    drive_servo.write(base_angle + i);
+    delay(20);
+  }
+  // left -> center
+  for (int i = -max_steering_difference; i <= 0; i++) {
+    drive_servo.write(base_angle + i);
+    delay(20);
+  }
 }

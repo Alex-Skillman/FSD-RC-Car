@@ -12,6 +12,9 @@ import settings
 pygame.init()
 controller.init()
 
+# Use the steam deck class on the deck so the back padals are read too
+gamepad = control.steam_deck() if ON_DECK else control.generic_controller()
+
 # Setup the display window
 display_surface = pygame.display.set_mode((settings.WIDTH, settings.HEIGHT), pygame.RESIZABLE | pygame.SCALED)
 pygame.display.set_caption("RC Controller")
@@ -24,6 +27,9 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+        gamepad.handle_event(event)
+
+    gamepad.update() # Read all the controls once per frame
 
     # Wipe the display before drawing
     display_surface.fill((0,0,0))

@@ -1,8 +1,8 @@
 #include <Arduino.h>
 #include <Servo.h>
 
-// The pin the servo is connected to to drive
-const int servo_pin = 2;
+// Servo signal pin on the MCU-Carrier. Pin 2 is the ESC, never drive it from here
+const int servo_pin = 3;
 
 Servo drive_servo;
 

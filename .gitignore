@@ -1,0 +1,17 @@
+# PlatformIO
+.pio/
+
+# KiCad
+*-backups/
+fp-info-cache
+*.lck
+*.kicad_prl
+*-bak
+*.bak
+
+# Python (for the Pi code later)
+__pycache__/
+.venv/
+
+# Secrets
+.env

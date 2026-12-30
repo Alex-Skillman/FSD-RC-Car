@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Adafruit_BNO085")(type "KiCad")(uri "${KIPRJMOD}/Adafruit_BNO085.pretty")(options "")(descr "Adafruit 4754 BNO085 breakout"))
+)

@@ -1,0 +1,5 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "CJMCU_INA219")(type "KiCad")(uri "${KIPRJMOD}/CJMCU_INA219.pretty")(options "")(descr "CJMCU INA219 current sensor module"))
+  (lib (name "Buck_Converter_Module")(type "KiCad")(uri "${KIPRJMOD}/Buck_Converter_Module.pretty")(options "")(descr "Buck converter module"))
+)

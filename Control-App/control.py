@@ -105,3 +105,24 @@ class steam_deck(generic_controller):
                 self.get_pressed_padals()
             else:
                 self.padal_state = {}
+
+class keyboard():
+    def __init__(self):
+        # Same names as the controller classes so either one can be used to drive
+        self.buttons_state = {}
+        self.axes_state = {}
+        self.triggers_state = {}
+
+    def update(self):
+        '''Reads all the keys, call once per frame after the event loop'''
+        keys = pygame.key.get_pressed()
+
+        for name, (negative, positive) in settings.Keyboard_Axes.items():
+            self.axes_state[name] = keys[positive] - keys[negative] # Gives -1, 0, or 1
+
+        for name, key in settings.Keyboard_Triggers.items():
+            self.triggers_state[name] = int(keys[key])
+
+        for name in settings.Buttons:
+            key = settings.Keyboard_Buttons.get(name) # None if no key is set for it
+            self.buttons_state[name] = keys[key] if key is not None else False

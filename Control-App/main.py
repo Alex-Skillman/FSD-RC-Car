@@ -15,6 +15,7 @@ controller.init()
 
 # Use the steam deck class on the deck so the back padals are read too
 gamepad = control.steam_deck() if ON_DECK else control.generic_controller()
+keys_input = control.keyboard()
 
 # Setup the display window
 display_surface = pygame.display.set_mode((settings.WIDTH, settings.HEIGHT), pygame.RESIZABLE | pygame.SCALED)
@@ -30,7 +31,15 @@ while running:
             running = False
         gamepad.handle_event(event)
 
-    gamepad.update() # Read all the controls once per frame
+    # Read all the controls once per frame
+    gamepad.update()
+    keys_input.update()
+
+    # The keyboard only drives when no controller is connected
+    active = gamepad if gamepad.gamepad else keys_input
+
+    # Works no matter what is driving. TODO: send zero throttle when this is True
+    e_stop = pygame.key.get_pressed()[settings.E_STOP_KEY]
 
     # Wipe the display before drawing
     display_surface.fill((0,0,0))

@@ -46,3 +46,25 @@ Padals = {
     "R5":18,
     "L5":19,
 }
+
+# Each axis has two keys: (key for -1, key for +1)
+Keyboard_Axes = {
+    "Left_X":(pygame.K_a, pygame.K_d),
+    "Left_Y":(pygame.K_w, pygame.K_s), # Up is negative, same as a real stick
+
+    "Right_X":(pygame.K_LEFT, pygame.K_RIGHT),
+    "Right_Y":(pygame.K_UP, pygame.K_DOWN),
+}
+
+Keyboard_Triggers = {
+    "Trigger_Left":pygame.K_q,
+    "Trigger_Right":pygame.K_e,
+}
+
+# Any button not listed here just reads as not pressed
+Keyboard_Buttons = {
+    "Start":pygame.K_RETURN,
+    "Back":pygame.K_BACKSPACE,
+}
+
+E_STOP_KEY = pygame.K_SPACE # Always read, even when a controller is driving

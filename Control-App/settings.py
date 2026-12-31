@@ -68,3 +68,5 @@ Keyboard_Buttons = {
 }
 
 E_STOP_KEY = pygame.K_SPACE # Always read, even when a controller is driving
+
+E_STOP_BUTTON = pygame.CONTROLLER_BUTTON_A

@@ -23,6 +23,7 @@ pygame.display.set_caption("RC Controller")
 
 clock = pygame.time.Clock()
 running = True
+e_stop = False # Stays True after an emergency stop until Start is pressed
 
 # Main game loop
 while running:
@@ -39,7 +40,13 @@ while running:
     active = gamepad if gamepad.gamepad else keys_input
 
     # Works no matter what is driving. TODO: send zero throttle when this is True
-    e_stop = pygame.key.get_pressed()[settings.E_STOP_KEY]
+    keyboard_e_stop = pygame.key.get_pressed()[settings.E_STOP_KEY]
+    gamepad_e_stop = bool(gamepad.gamepad and gamepad.gamepad.get_button(settings.E_STOP_BUTTON)) # False if no controller is connected
+
+    if keyboard_e_stop or gamepad_e_stop:
+        e_stop = True
+    elif active.buttons_state["Start"]: # Can't be cleared while a stop button is still held
+        e_stop = False
 
     # Wipe the display before drawing
     display_surface.fill((0,0,0))

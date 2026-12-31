@@ -23,8 +23,6 @@ pygame.display.set_caption("RC Controller")
 clock = pygame.time.Clock()
 running = True
 
-TEST_BUTTON = Button(100,100,(100,100),(100,100,100),(200,200,200),"Hi",None,)
-
 # Main game loop
 while running:
     for event in pygame.event.get():
@@ -38,7 +36,6 @@ while running:
     display_surface.fill((0,0,0))
 
     # PUT UI DRAWING HERE
-    TEST_BUTTON.draw(display_surface)
 
     pygame.display.flip() # Update the whole display at once
     

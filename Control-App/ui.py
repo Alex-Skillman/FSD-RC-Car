@@ -2,7 +2,6 @@ import pygame
 
 class Button():
     def __init__(self, set_width, set_height, set_coordinates, set_inside_color, set_border_color, set_text, set_symbol, set_radius=10, border_thickness=3):
-        
         # Where the button goes
         self.coordinates = set_coordinates
         
@@ -21,8 +20,7 @@ class Button():
         self.text = set_text
         self.symbol = set_symbol
         self.font = pygame.font.Font(None, self.height // 2) # None = pygame's default font, size is half the button height
-
-    
+  
     def draw(self, surface):
         # Creates the interior rect
         pygame.draw.rect(surface,

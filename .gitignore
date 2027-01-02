@@ -15,3 +15,6 @@ __pycache__/
 
 # Secrets
 .env
+
+# Local RViz-in-browser launcher
+tools/rviz_browser.sh

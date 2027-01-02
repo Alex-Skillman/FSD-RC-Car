@@ -3,7 +3,7 @@ import socket
 import time
 
 import rclpy
-from ackermann_msgs.msg.msg import AckermannDriveStamped
+from ackermann_msgs.msg import AckermannDriveStamped
 from rclpy.node import Node
 
 class AppBridge(Node):
@@ -18,6 +18,8 @@ class AppBridge(Node):
         # Starting values =0 because car starts stationary
         self.throttle = 0.0
         self.steering = 0.0
+        self.max_speed = 0.0
+        self.max_steering = 0.0
         self.last_packet = 0.0
         
         self.pub = self.create_publisher(AckermannDriveStamped, 'cmd_vel', 10) # Creates the publisher for the movement command
@@ -36,6 +38,8 @@ class AppBridge(Node):
                 packet = json.loads(data)
                 throttle = float(packet['throttle'])
                 steering = float(packet['steering'])
+                max_speed = float(packet['max_speed'])
+                max_steering = float(packet['max_'])
                 e_stop = bool(packet['e_stop'])
             except (ValueError, KeyError, TypeError):
                 continue
@@ -43,6 +47,8 @@ class AppBridge(Node):
             # Update the actual values for throttle and setting
             self.throttle = 0.0 if e_stop else max(-1, min(1, throttle)) # Bounds throttle to -1 to 1 regardless of what 'throttle' holds
             self.steering = max(-1, min(1, steering)) # Bounds the steering to -1 to 1 regardless of what 'steering' holds
+            self.max_speed = max_speed
+            self.max_steering = max_steering
             self.last_packet = time.monotonic() # Safe way of keeping time
 
         # Checks if a packet has arrived in the last 0.2s, otherwise break
@@ -52,3 +58,8 @@ class AppBridge(Node):
         # Create the message
         msg = AckermannDriveStamped()
         msg.header.stamp = self.get_clock().now().to_msg()
+        msg.drive.speed = self.throttle * self.max_speed
+        msg.drive.steering_angle = self.steering * self.max_steering
+        self.pub.publish(msg)
+
+        

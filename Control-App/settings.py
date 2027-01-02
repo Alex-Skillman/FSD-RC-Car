@@ -3,6 +3,8 @@ import pygame._sdl2.controller as controller
 
 WIDTH, HEIGHT = 1280, 800
 
+FPS = 60
+
 # Save all the possible buttons so I can save the status when I need it
 Buttons = {
     "A":pygame.CONTROLLER_BUTTON_A,

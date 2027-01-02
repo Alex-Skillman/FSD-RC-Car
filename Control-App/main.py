@@ -55,6 +55,6 @@ while running:
 
     pygame.display.flip() # Update the whole display at once
     
-    clock.tick(60)
+    clock.tick(settings.FPS)
     
 pygame.quit()

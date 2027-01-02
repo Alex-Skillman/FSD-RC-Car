@@ -1,0 +1,7 @@
+{
+    // ROS packages only exist on the Pi, so don't flag them as missing here.
+    // mypy still reports other missing imports (see mypy.ini).
+    "python.analysis.diagnosticSeverityOverrides": {
+        "reportMissingImports": "none"
+    }
+}
